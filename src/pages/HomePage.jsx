@@ -108,6 +108,7 @@ function HomePage() {
                   vendorId={item.vendorId}
                   vendorName={item.vendorName}
                   onAdd={addToCart}
+                  showVendorLink={true}
                 />
               ))}
             </div>

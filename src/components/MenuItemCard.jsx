@@ -1,26 +1,34 @@
 import { useEffect, useState } from "react";
-
+import { useDailySpecialSchedule } from "../hooks/useDailySpecialSchedule.js";
 function MenuItemCard({ item, onAdd }) {
+  const { isAvailable: isSpecialDay } = useDailySpecialSchedule();
   const [now, setNow] = useState(Date.now());
 
-  // Update the time every second for daily specials
+  const isDailySpecial = item.special === true;
+  const endTime = item.specialEndsAt?.toDate
+    ? item.specialEndsAt.toDate().getTime()
+    : item.specialEndsAt
+      ? new Date(item.specialEndsAt).getTime()
+      : null;
+
   useEffect(() => {
-    if (!item.isDailySpecial || !item.endTime) return;
+    if (!isDailySpecial || !endTime) return;
 
     const interval = setInterval(() => {
       setNow(Date.now());
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [item.isDailySpecial, item.endTime]);
+  }, [isDailySpecial, endTime]);
 
-  // Check whether the daily special has expired
-  const isExpired =
-    item.isDailySpecial &&
-    item.endTime &&
-    new Date(item.endTime).getTime() <= now;
+  const isExpired = isDailySpecial && endTime && endTime <= now;
+  const isUnavailable =
+    !item.available || isExpired || (isDailySpecial && !isSpecialDay);
 
-  const isUnavailable = !item.available || isExpired;
+  const remaining = endTime ? Math.max(0, endTime - now) : 0;
+  const hours = Math.floor(remaining / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
 
   return (
     <article className="card menu-card">
@@ -31,14 +39,20 @@ function MenuItemCard({ item, onAdd }) {
       <div className="menu-badges">
         <span className="tag">{item.category}</span>
 
-        {item.isDailySpecial && (
-          <span className="special-tag">Daily Special</span>
-        )}
+        {isDailySpecial && <span className="special-tag">Daily Special</span>}
       </div>
 
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
       <p className="price">RM {Number(item.price).toFixed(2)}</p>
+
+      {isDailySpecial && endTime && (
+        <p className="muted">
+          {isExpired
+            ? "Special expired"
+            : `Ends in: ${hours}h ${minutes}m ${seconds}s`}
+        </p>
+      )}
 
       <button
         className="btn"

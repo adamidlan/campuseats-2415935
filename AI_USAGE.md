@@ -46,3 +46,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I kept, changed or rejected, and why: I kept the updated code for now (before updating personal feature for week 6)
 - One thing the AI got wrong and how I fixed it: None
 - For the personal feature, I asked ChatGPT to help with integrating it to Firebase and Firestore. Also, AI helped with the implementation of DailySpecial.jsx and HomePage.jsx so the feature workd with Firestore updates. I reviewed and tested all suggestions before implementing it.
+
+## Week 7
+
+- Tool(s): ChatGPT
+- What I asked for: I asked ChatGPT to help with my personal feature, where vendors can select a daily special, set the expiry time from the dashboard, and display a countdown to students
+- What I kept, changed or rejected, and why: I kept the Firestore integration and also the security rules after testing. I also kept the codes for the daily special. There was an error with the daily special where the link to the vendor appeared both in the home page and also in the vendor's page. So, I added a prop to ensure the vendor menu link appears only on the main vendor page.
+- One thing the AI got wrong and how I fixed it: The AI removed the vendor menu link completely when I only wanted it to appear on the home page. It was fixed by adding a new prop, showVendorLink.

@@ -35,3 +35,22 @@ specialEndsAt(Timestamp): store the expiry date and countdown
 const expiryTime = item.specialEndsAt?.toMillis?.() ?? 0;
 this code reads the expiry timestamp in DailySpecial.jsx
 The countdown is calculated using this timestamp and updated every second. Firestore's onSnapshot() subscription allows the application to receive changes when the expiry timestamp is edited in Firebase Console.
+
+## Week 7
+
+1. Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which condition stops everyone else.
+
+match /menu/{itemId} {
+allow read: if true;
+allow write: if isAdmin()
+|| (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+}
+The menu security rule controls who can modify the menu items. isAdmin() condition allows admins to write to the menu. Otherwise, the user must be signed in and their UID must match the vendor's owner UID. signedIn() function checks whether the user is authenticated and vendorOwner(vendorId) retrieves the UID of vendor's owner. || means the either admin condition or vendor owner condition must be satisfied. This prevents students from modifying menu items.
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+In the users collection, users can read their own account information, while administrators can read all user documents. Users can create their own accounts with the student role and update their information without changing their role. In the vendors collection, everyone can read approved vendors, while administrators and vendor owners have additional access. Only administrators and the vendor owners can create or modify vendor documents. The menu collection can be read by everyone, but only administrators and the vendor owner can modify menu items. For the orders collection, students can read their own orders, while vendor owners can read orders belonging to their shops and administrators can read all orders. Students can create and cancel their own eligible orders or update their pickup time, while vendor owners can update the order status.
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+It only changes what users can see on the screen. A student could still try to modify a menu item using browser developer tools or by sending a request directly through the Firebase SDK. This means the frontend should not be treated as the main security system. Firestore Security Rules provide the actual protection because Firebase checks every database request before allowing it. In menu rule, only an administrator or the signed-in owner of the vendor is allowed to modify menu items. Since a student does not meet either condition, Firestore rejects the update with a permission-denied error.

@@ -17,13 +17,7 @@ export function useDailySpecialSchedule() {
   // Tuesday = 2, Thursday = 4
   const isSpecialDay = day === 2 || day === 4;
 
-  // Special is available from midnight until 10 PM
-  const endToday = new Date(now);
-  endToday.setHours(22, 0, 0, 0);
-
-  const isAvailable = isSpecialDay && now < endToday;
-
   return {
-    isAvailable,
+    isAvailable: isSpecialDay,
   };
 }

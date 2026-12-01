@@ -2,8 +2,14 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useDailySpecialSchedule } from "../hooks/useDailySpecialSchedule.js";
 
-function DailySpecial({ item, onAdd, vendorId, vendorName }) {
-  const { isAvailable, countdownLabel } = useDailySpecialSchedule();
+function DailySpecial({
+  item,
+  onAdd,
+  vendorId,
+  vendorName,
+  showVendorLink = false,
+}) {
+  const { isAvailable } = useDailySpecialSchedule();
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
@@ -16,12 +22,12 @@ function DailySpecial({ item, onAdd, vendorId, vendorName }) {
 
   if (!item) return null;
 
-  // Firestore Timestamp -> JavaScript milliseconds
   const expiryTime = item.specialEndsAt?.toMillis?.() ?? 0;
   const timeLeft = Math.max(0, expiryTime - now);
 
-  const isExpired =
-    !isAvailable || item.available === false || !item.special || timeLeft <= 0;
+  const isExpired = timeLeft <= 0;
+  const isUnavailable =
+    !isAvailable || item.available === false || !item.special || isExpired;
 
   const hours = Math.floor(timeLeft / 3600000);
   const minutes = Math.floor((timeLeft % 3600000) / 60000);
@@ -43,30 +49,33 @@ function DailySpecial({ item, onAdd, vendorId, vendorName }) {
       <p className="price">RM {Number(item.price).toFixed(2)}</p>
 
       <p className="countdown">
-        {countdownLabel}:{" "}
-        <strong>
-          {String(hours).padStart(2, "0")}:{String(minutes).padStart(2, "0")}:
-          {String(seconds).padStart(2, "0")}
-        </strong>
+        {isExpired ? (
+          "Special expired"
+        ) : (
+          <>
+            Ends in:{" "}
+            <strong>
+              {String(hours).padStart(2, "0")}:
+              {String(minutes).padStart(2, "0")}:
+              {String(seconds).padStart(2, "0")}
+            </strong>
+          </>
+        )}
       </p>
-
-      {vendorId && (
+      {showVendorLink && vendorId && (
         <p>
           <Link to={`/vendor/${vendorId}`}>
             View {vendorName || "vendor"}'s menu
           </Link>
         </p>
       )}
-
-      {isExpired ? (
-        <button className="btn" disabled>
-          Unavailable
-        </button>
-      ) : (
-        <button className="btn" onClick={() => onAdd?.(item)} disabled={!onAdd}>
-          Add to cart
-        </button>
-      )}
+      <button
+        className="btn"
+        disabled={isUnavailable || !onAdd}
+        onClick={() => onAdd(item)}
+      >
+        {isUnavailable ? "Unavailable" : "Add to cart"}
+      </button>
     </div>
   );
 }

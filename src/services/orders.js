@@ -10,6 +10,7 @@ import {
   deleteDoc,
 } from "firebase/firestore";
 import { db } from "../firebase.js";
+export const STATUSES = ["Received", "Preparing", "Ready", "Collected"];
 // One order per vendor in the cart, all in a single batch.
 export async function placeOrders(user, cart, details) {
   const byVendor = new Map();
@@ -36,6 +37,7 @@ export async function placeOrders(user, cart, details) {
       total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
       status: "Received",
       createdAt: serverTimestamp(),
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
     });
   }
   await batch.commit();
@@ -59,6 +61,7 @@ export function subscribeToMyOrders(uid, onData, onError) {
     onError,
   );
 }
+
 export function changePickupTime(orderId, pickupTime) {
   return updateDoc(doc(db, "orders", orderId), { pickupTime });
 }
@@ -68,3 +71,18 @@ export function cancelOrder(orderId) {
   // Hint: the same doc(db, 'orders', orderId) as changePickupTime
   return deleteDoc(doc(db, "orders", orderId));
 }
+
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(
+    collection(db, "orders"),
+    where("vendorOwnerUid", "==", ownerUid),
+  );
+  return onSnapshot(
+    q,
+    (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    onError,
+  );
+}
+
+export const updateOrderStatus = (orderId, status) =>
+  updateDoc(doc(db, "orders", orderId), { status });
