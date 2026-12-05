@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDailySpecialSchedule } from "../hooks/useDailySpecialSchedule.js";
+import { memo } from "react";
 function MenuItemCard({ item, onAdd }) {
   const { isAvailable: isSpecialDay } = useDailySpecialSchedule();
   const [now, setNow] = useState(Date.now());
@@ -69,4 +70,4 @@ function MenuItemCard({ item, onAdd }) {
   );
 }
 
-export default MenuItemCard;
+export default memo(MenuItemCard);

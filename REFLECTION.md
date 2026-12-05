@@ -54,3 +54,20 @@ In the users collection, users can read their own account information, while adm
 3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
 
 It only changes what users can see on the screen. A student could still try to modify a menu item using browser developer tools or by sending a request directly through the Firebase SDK. This means the frontend should not be treated as the main security system. Firestore Security Rules provide the actual protection because Firebase checks every database request before allowing it. In menu rule, only an administrator or the signed-in owner of the vendor is allowed to modify menu items. Since a student does not meet either condition, Firestore rejects the update with a permission-denied error.
+
+## Week 8
+
+1. List your tests (at least 3). For each: what it checks, and what bug it would catch.
+
+   i. Personal feature (Daily Special). features.set.js checks the formatting, including when there are 2 hours and 5 minutes remaining, less than 1 minute remaining and when the countdown has ended. This will catch incorrect countdown displays.
+   ii. validation.test.js tests check checkout validation to make sure users provide the required information and select a valid pickup time. This will catch invalid checkout submissions.
+   iii. ProtectedRoute.test.jsx tests that guests are redirected to the login page while signed-in users can access protected pages. This catch unauthorised page access.
+   iv. MenuItemCard.jsx check the menu item component's behaviour. This catch the menu item interaction issues.
+
+2. Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix.
+
+I deployed CampusEats using Firebase Hosting. First, I ran npm run build to generate the production version of the application. After that, I ran firebase deploy to upload the project to Firebase Hosting. My live URL is https://campuseats-2415935.web.app/. One problem I encountered was that the homepage content appeared twice when I first opened the hosted website. After checking, there was an error in Layout.jsx and it was an easy fix. After refreshing the page, the issue was resolved and the website displayed correctly.
+
+3. One decision from Weeks 5–8 you would make differently now, and why.
+
+If I could change one decision during Weeks 5–8, I would start testing my features earlier instead of waiting until the later stages of development. I encountered several issues that required troubleshooting in he development process, especially when integrating different components and Firebase features. Testing earlier would have helped me identify problems sooner. It would also give me more time to check whether new features work correctly with existing features. Overall, I learned that testing should be part of the development process rather than something done only at the end.

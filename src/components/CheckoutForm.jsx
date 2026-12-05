@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { validateCheckout } from "../validation.js";
 const MAHALLAHS = [
   "Ali",
   "Aminah",
@@ -11,16 +12,9 @@ const MAHALLAHS = [
 ];
 // A plain function: values in, errors object out. Empty object = valid.
 function validate(values) {
-  const errors = {};
-  if (values.name.trim().length < 3)
-    errors.name = "Enter your name (at least 3 characters).";
-  // TODO: mahallah must be chosen
-  // TODO: pickupTime must be between '07:00' and '22:00' (strings compare fine)
-  if (!values.mahallah) errors.mahallah = "Choose your mahallah.";
-  if (values.pickupTime < "07:00" || values.pickupTime > "22:00")
-    errors.pickupTime = "Choose a pickup time.";
-  return errors;
+  return validateCheckout(values);
 }
+
 function CheckoutForm({ defaultName = "", onPlaceOrder }) {
   const [values, setValues] = useState({
     name: defaultName,
