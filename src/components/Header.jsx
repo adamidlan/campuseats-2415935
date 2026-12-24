@@ -2,10 +2,12 @@ import { NavLink } from "react-router";
 import { useCart } from "../hooks/useCart.js";
 import { useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
+import { useInstallPrompt } from "../hooks/useInstallPrompt.js";
 
 function Header() {
   const { count } = useCart();
   const { user, role, logout } = useAuth();
+  const { canInstall, install } = useInstallPrompt();
   const navigate = useNavigate();
 
   async function handleLogout() {
@@ -16,6 +18,11 @@ function Header() {
   return (
     <header className="header">
       <NavLink to="/" className="logo-link">
+        <img
+          src="/icons/pwa-192x192.png"
+          alt="CampusEats"
+          className="header-logo"
+        />
         <h1 className="logo">CampusEats</h1>
       </NavLink>
       <nav className="nav">
@@ -41,6 +48,12 @@ function Header() {
         {role === "vendor" && <NavLink to="/dashboard">Dashboard</NavLink>}
         {role === "admin" && <NavLink to="/admin">Admin</NavLink>}
         {role === "student" && <NavLink to="/become-vendor">Sell food</NavLink>}
+
+        {canInstall && (
+          <button type="button" className="link" onClick={install}>
+            Install App
+          </button>
+        )}
       </nav>
     </header>
   );

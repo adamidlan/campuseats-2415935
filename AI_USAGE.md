@@ -60,3 +60,10 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: npm run test:run gave an error and I asked for help with that. Also, I asked for help with the testing for my personal feature.
 - What I kept, changed or rejected, and why: I deleted and reinstalled the testing library as suggested by the AI. I kept the test cases for my personal feature and made sure to understand how it works and the formatting.
 - One thing the AI got wrong and how I fixed it: None
+
+## Week 9
+
+- Tool(s): ChatGPT
+- What I asked for: I asked for help setting up the PWA manifest, app icons, service worker, offline support, install button amd my personal feature shortcut.
+- What I kept, changed or rejected, and why: I used the suggested code for the manifest, service worker and install prompt. I adjusted the header to use the existing styling, used the downloaded icons and added the Today's Special shortcut to the existing homepage.
+- One thing the AI got wrong and how I fixed: When adding the shortcut for daily special (my personal feature), the AI suggested a code that assumes daily special has its own page. So i had to change the shortcut to "/" as the URL instead.

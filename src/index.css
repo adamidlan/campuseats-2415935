@@ -46,6 +46,26 @@ body {
   display: flex;
   gap: 1.25rem;
 }
+
+@media (max-width: 390px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    width: 100%;
+    font-size: 0.9rem;
+  }
+}
+
 .nav a {
   color: #fff;
   text-decoration: none;
@@ -621,4 +641,18 @@ button.card:hover {
 .btn-small {
   padding: 0.3rem 0.8rem;
   font-size: 0.85rem;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.header-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
